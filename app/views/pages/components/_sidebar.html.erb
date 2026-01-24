@@ -1,0 +1,37 @@
+<% if @property.present? && !@property.id.nil? && current_user.has_any_role?(:admin, :landlord) %>
+  <div class="bg-orange-200 shadow-xl h-16 fixed bottom-0 mt-20  md:relative md:h-screen z-10 w-full md:w-48">
+    <div class="md:mt-32  md:w-48 md:fixed md:left-0 md:top-0 content-center md:content-start text-left">
+      <ul class="list-reset flex flex-row md:flex-col py-0 md:py-6 px-1 md:px-2 text-center md:text-left">
+        <li class="mr-3 flex-1">
+          <h3 class="pl-3 pb-1 md:pb-0 text-lg text-gray-600 md:text-gray-900 block md:inline-block">
+            <%= @property.title %>
+          </h3>
+        </li>
+        <li class="mr-3 flex-1">
+          <%= link_to property_path(@property), { class: "block py-1 md:py-3 pl-1 align-middle text-gray-800 no-underline hover:text-gray-600 border-b-2  border-white hover:border-gray-800", id: "edit_#{@property.id}_sidebar"} do %>
+            <%= heroicon 'identification', class:'ml-6 inline' %>
+            <span class="">Details</span>
+          <% end %>
+        </li>
+        <li class="mr-3 flex-1">
+          <%= link_to edit_property_path(@property), { class: "block py-1 md:py-3 pl-1 align-middle text-gray-800 no-underline hover:text-blue border-b-2 border-blue-500 hover:border-white", id: "edit_#{@property.id}_sidebar"} do %>
+            <%= heroicon 'cog', class:'ml-6 inline' %>
+            <span class="">Settings</span>
+          <% end %>
+        </li>
+        <li class="mr-3 flex-1">
+          <%= link_to property_path(@property), method: :delete, data: {turbo_method: :delete, turbo_confirm: "Are you sure you want to delete thsis property?"}, class: "block py-1 md:py-3 pl-1 align-middle text-gray-800 no-underline hover:text-red border-b-2 border-red-800 hover:border-white" do %>
+            <%= heroicon 'trash', class:'ml-6 inline' %>
+            <span class="">Destroy</span>
+          <% end %>
+        </li>
+        <li class="mr-3 flex-1">
+          <%= link_to new_property_path(@property), { class: "block py-1 md:py-3 pl-1 align-middle text-gray-800 no-underline hover:text-green border-b-2 border-green-500 hover:border-white", id: "edit_#{@property.id}_sidebar"} do %>
+            <%= heroicon 'plus', class:'ml-6 inline' %>
+            <span class="">Add property</span>
+          <% end %>
+        </li>
+      </ul>
+    </div>
+  </div>
+<% end %>
