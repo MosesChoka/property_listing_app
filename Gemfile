@@ -69,5 +69,5 @@ group :test do
   gem "shoulda-matchers"
 end
 
-gem "devise", "~> 4.9"
+gem "devise", "~> 5.0"
 gem "rails_heroicon"
